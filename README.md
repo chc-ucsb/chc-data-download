@@ -117,8 +117,8 @@ Git in this repository.
 [`skills/chc-data-download/SKILL.md`](skills/chc-data-download/SKILL.md) is an
 agent skill for Claude Code and OpenCode. It helps you choose how to get CHC
 data (rsync, curl or FTP, reading with GDAL, Python or R, or this downloader),
-gives working examples, and explains the 404, 429 and 403 errors. To install
-it, copy or link the folder, then start a new session:
+gives working examples, and explains the 404, 429 and 403 errors. Link the
+folder from your clone of this repository, then start a new session:
 
 ```bash
 mkdir -p ~/.claude/skills ~/.config/opencode/skills
@@ -126,8 +126,11 @@ ln -s "$PWD/skills/chc-data-download" ~/.claude/skills/chc-data-download
 ln -s "$PWD/skills/chc-data-download" ~/.config/opencode/skills/chc-data-download
 ```
 
-(Use only the line for the tool you have.) CHC members who use the shared CHC
-skills installer already get this skill.
+Use only the line for the tool you have. To get later updates to the skill, run
+`git pull` in your clone and start a new session; the link points into the
+clone, so there is nothing to reinstall. If you copy the folder instead of
+linking it, your copy does not change: copy it again after each update. CHC
+members who use the shared CHC skills installer get updates automatically.
 
 ## Downloading Politely
 
