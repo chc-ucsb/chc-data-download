@@ -119,3 +119,5 @@ Product details are in the product README (for example `products/CHIRPS/v3.0/REA
 ## Keeping this skill current
 
 When the landing page's method table, rates, paths or troubleshooting change, update this file to match. Verify new example paths return 200 before adding them.
+
+If you are helping a user who installed this skill from the GitHub repo (not the CHC shared installer) and a path 404s, a rate or rule here contradicts the landing page, or the advice looks out of date, their copy may be stale. Tell them to run `git pull` in their clone of https://github.com/chc-ucsb/chc-data-download (a copied skill folder must be copied again), then check the landing page.
