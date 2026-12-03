@@ -43,7 +43,16 @@ wget ftp://ftp.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/tifs/chirps-v3.0
 
 Windows Explorer and macOS Finder can open the FTP folder for drag-and-drop. Daily CHIRPS v3.0 files are in `products/CHIRPS/v3.0/daily/final/sat/`, one folder per year.
 
-**GDAL / Python / R remote reads.** Daily CHIRPS v3.0 includes cloud-optimized GeoTIFFs (`.cog`, folder `daily/final/sat/cogs/<year>/`), so only the requested window is fetched. Always set the two GDAL options, which cut requests per file (4 to 2 in our test):
+**GDAL / Python / R remote reads.** Daily CHIRPS v3.0 includes cloud-optimized GeoTIFFs (`.cog`, folder `daily/final/sat/cogs/<year>/`), so only the requested window is fetched.
+
+**Required: always set these two GDAL settings, in every remote-read snippet you write or review, in any language or tool** (GDAL command line, `gdal_translate`, `gdalwarp`, rasterio, terra, `gdalcubes`, xarray/rioxarray, QGIS). Without them GDAL lists the whole year folder on every open, which doubles the requests (4 per file instead of 2 in our test) and is a main source of GDAL-driven load and 429s on the server:
+
+```
+GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR
+CPL_VSIL_CURL_ALLOWED_EXTENSIONS=.tif,.cog
+```
+
+Set them before the first file is opened. If a user's snippet reads CHC data over `/vsicurl/` or an `https://` raster URL without them, add them and say why. When you answer a question about reading a region or time slice, even briefly, include the settings and one example, not just a description. Never give a remote-read example that leaves them out.
 
 ```bash
 export GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR
@@ -54,7 +63,7 @@ gdalinfo /vsicurl/https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat
 ```python
 import os, numpy as np, rasterio
 from rasterio.windows import from_bounds
-os.environ["GDAL_DISABLE_READDIR_ON_OPEN"] = "EMPTY_DIR"
+os.environ["GDAL_DISABLE_READDIR_ON_OPEN"] = "EMPTY_DIR"   # required, before opening
 os.environ["CPL_VSIL_CURL_ALLOWED_EXTENSIONS"] = ".tif,.cog"
 url = ("https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/cogs/2000/"
        "chirps-v3.0.sat.2000.01.01.cog")
@@ -65,6 +74,8 @@ rain = np.where(rain == -9999, np.nan, rain)   # -9999 = missing
 
 ```r
 library(terra)
+Sys.setenv(GDAL_DISABLE_READDIR_ON_OPEN = "EMPTY_DIR",     # required, before opening
+           CPL_VSIL_CURL_ALLOWED_EXTENSIONS = ".tif,.cog")
 r  <- rast(paste0("/vsicurl/https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/cogs/2000/",
                   "chirps-v3.0.sat.2000.01.01.cog"))
 ea <- crop(r, ext(34, 42, -5, 5))
