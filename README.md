@@ -114,19 +114,16 @@ Git in this repository.
 
 ## Downloading Politely
 
-The data server enforces two limits for each IP address:
+Please make one request at a time, at about one request per second including
+folder listings. If you need to run several downloads at once, use two or three
+at most. Clients that send requests much faster than this are blocked
+automatically for several hours, and too many open connections get
+`HTTP 429 Too Many Requests` errors.
 
-- **Request rate.** Clients that keep sending more than about two requests per
-  second, including requests for directory listings, are blocked automatically
-  for several hours.
-- **Simultaneous connections.** More than 20 open connections at once get
-  `HTTP 429 Too Many Requests` errors.
-
-As a rule of thumb, keep your total traffic at about one request per second or
-less. The limits apply to your public IP address, so they count every script
-and machine you run, and anyone else sharing your network's address. One copy
-of this downloader with its default settings uses a single connection and
-stays at about one request per second. To avoid being blocked:
+The limits count every script and machine behind your public IP address,
+including anyone else sharing your network's address. One copy of this
+downloader with its default settings uses a single connection and stays at
+about one request per second. To avoid being blocked:
 
 - **Run one copy at a time.** The downloader sends one request at a time.
   Running several copies in parallel, in separate terminals, a shell loop, or
@@ -139,6 +136,10 @@ stays at about one request per second. To avoid being blocked:
   your data, and use `--suffix`, `--pattern`, date filters, and `--exclude` so
   the downloader does not list or fetch directories you do not need. Check the
   plan with `--dry-run` first.
+- **Use rsync for large copies.** To download a large number of files or keep
+  a local mirror current, rsync is the better tool; this downloader is meant
+  for a small set of files chosen by date or file type. See the
+  [CHC data repository](https://data.chc.ucsb.edu/) for rsync examples.
 - **Rerun instead of starting over.** Files you already have are checked with
   a single lightweight request and skipped, and interrupted transfers are
   retried. If a run stops, run the same command again; do not delete the
@@ -150,16 +151,26 @@ stays at about one request per second. To avoid being blocked:
   `wget -r` or download managers with many connections request pages much
   faster than the server allows.
 
-`HTTP 429` means the server is limiting your address. It can mean too many
-open connections, or that your address has been blocked; a block may show a
-message such as "Automated bulk download detected". The downloader retries a
-brief 429 a few times, but it stops the run if the 429 continues or the server
-reports a block, so it does not add to the traffic. Blocks can also appear as
-`HTTP 403` or repeated timeouts.
+### What the errors mean
 
-If this happens, stop all downloads from your address, including other people's
-on the same network, and wait a few hours before trying again. Contact us (see
-[Contact](#contact)) if the problem continues.
+- **404 Not Found.** There is no file at that address. Usual causes: a date
+  that is not published yet (final CHIRPS v3 files for a month appear around
+  the 12th to 18th of the next month), a different product version or folder
+  name, or an old link to a folder that was renamed; old addresses are not
+  redirected. Open the parent folder in your browser to find the current path
+  and check the product README. Do not retry a missing file in a loop:
+  repeated 404s can get your address blocked.
+- **429 Too Many Requests.** Too many requests or open connections from your
+  address. Slow down, run one download at a time, wait, then retry. The
+  downloader retries a brief 429 a few times, but it stops the run if the 429
+  continues, so it does not add to the traffic.
+- **403 Forbidden, or a "blocked due to suspicious activity" page.** Automated
+  abuse protection has temporarily blocked your address, usually after a burst
+  of requests, many errors, or a recursive download. The downloader stops the
+  run when the server reports a block. Stop every download on your network and
+  wait a few hours; the block lifts by itself. If it continues, write to
+  chc-help@geog.ucsb.edu with your public IP address and the time it happened.
+  Blocks can also appear as repeated timeouts.
 
 ## Destination
 
