@@ -112,6 +112,23 @@ The PowerShell command is the same, using backticks for continuation and
 `--dest .\data\chirps-v3`. Downloaded artifacts under `data/` are ignored by
 Git in this repository.
 
+## Using an AI Assistant
+
+[`skills/chc-data-download/SKILL.md`](skills/chc-data-download/SKILL.md) is an
+agent skill for Claude Code and OpenCode. It helps you choose how to get CHC
+data (rsync, curl or FTP, reading with GDAL, Python or R, or this downloader),
+gives working examples, and explains the 404, 429 and 403 errors. To install
+it, copy or link the folder, then start a new session:
+
+```bash
+mkdir -p ~/.claude/skills ~/.config/opencode/skills
+ln -s "$PWD/skills/chc-data-download" ~/.claude/skills/chc-data-download
+ln -s "$PWD/skills/chc-data-download" ~/.config/opencode/skills/chc-data-download
+```
+
+(Use only the line for the tool you have.) CHC members who use the shared CHC
+skills installer already get this skill.
+
 ## Downloading Politely
 
 Please make one request at a time, at about one request per second including
