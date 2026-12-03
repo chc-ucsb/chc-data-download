@@ -132,6 +132,13 @@ clone, so there is nothing to reinstall. If you copy the folder instead of
 linking it, your copy does not change: copy it again after each update. CHC
 members who use the shared CHC skills installer get updates automatically.
 
+Tools that do not read skill folders, such as the ChatGPT website or app, cannot
+load the skill by themselves. Paste the contents of
+[`SKILL.md`](skills/chc-data-download/SKILL.md) at the start of the
+conversation, or into a Project's or custom GPT's instructions, and paste it
+again after the skill changes. Such a chat can explain the commands but cannot
+run them on your computer.
+
 ## Downloading Politely
 
 Please make one request at a time, at about one request per second including
