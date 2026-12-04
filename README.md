@@ -132,8 +132,9 @@ which Git ignores in this repository.
 Please make one request at a time, at about one request per second including
 folder listings. If you need to run several downloads at once, use two or three
 at most. Clients that send requests much faster than this are blocked
-automatically for several hours, and too many open connections get
-`HTTP 429 Too Many Requests` errors.
+automatically for several hours. When the server is overloaded by the total
+number of requests from everyone, any client can get `HTTP 429 Too Many
+Requests` errors, and many open connections from you make that worse.
 
 The limits count every script and machine behind your public IP address,
 including anyone else sharing your network's address. One copy of this
@@ -172,8 +173,10 @@ about one request per second. To avoid being blocked:
   redirected. Open the parent folder in your browser to find the current path
   and check the product README. Do not retry a missing file in a loop:
   repeated 404s can get your address blocked.
-- **429 Too Many Requests.** Too many requests or open connections from your
-  address. Slow down, run one download at a time, wait, then retry. The
+- **429 Too Many Requests.** The server is receiving more requests than it can
+  handle across all users, so it is turning some away; this is usually not about
+  your downloads alone. Wait a few minutes, then retry, and run one download at a
+  time so you do not add to the load. The
   downloader retries a brief 429 a few times, but it stops the run if the 429
   continues, so it does not add to the traffic.
 - **403 Forbidden, or a "blocked due to suspicious activity" page.** Automated

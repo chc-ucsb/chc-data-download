@@ -104,7 +104,7 @@ Make one request at a time, at about one per second including folder listings; t
 | Error | Meaning | Advice |
 |---|---|---|
 | 404 | No file at that address: date not published yet (final CHIRPS v3 for a month appears around the 12th to 18th of the next month), wrong version or renamed folder, or an old link. Old addresses are not redirected. | Open the parent folder (browser or `rsync --list-only`) to find the current path and check the product README. Never retry a missing file in a loop; repeated 404s can get an address blocked. |
-| 429 | Too many requests or open connections from the address. | Slow down, one download at a time, wait, retry. |
+| 429 | The server is overloaded by total requests from all users, so it turns some away. Usually not caused by this user alone, though parallel requests add to it. | Do not tell the user they sent too many. Wait a few minutes, retry, keep to one download at a time, use rsync for large copies. |
 | 403 or "blocked due to suspicious activity" | Automated abuse protection has temporarily blocked the address, usually after a burst, many errors or a recursive download. | Stop every download on the network, wait a few hours (it lifts by itself). If it persists, write to chc-help@geog.ucsb.edu with the public IP and the time. |
 
 Known path moves: use `products/CHIRP/v3.0/` and `products/CHIRP/v2.0/` (not `CHIRP-v3.0`, `CHIRP-v2.0`), `products/CHIRPS/v3.0/`, and for CHIRTS daily `products/CHIRTS/daily/v1.0`. CHIRPS v2.0 ends after December 2026; point users to v3.0. Paths have moved before, so when giving an exact path for a script, check it first with a HEAD request (`curl -sI URL | head -1`, expect 200) or `rsync --list-only`.
